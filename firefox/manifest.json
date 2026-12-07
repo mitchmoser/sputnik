@@ -2,7 +2,7 @@
     "manifest_version": 2,
     "name": "Sputnik",
     "description": "OSINT web extension",
-    "version": "1.32",
+    "version": "1.33",
     "icons": {
         "48": "icons/logo_48.png"
     },

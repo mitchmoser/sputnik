@@ -107,6 +107,13 @@ chrome.contextMenus.create({
 });
 
 chrome.contextMenus.create({
+    "id": "NetAPI IP",
+    "title": "NetAPI",
+    "parentId": "IP",
+    "contexts": ["selection", "link", "image", "video", "audio"]
+});
+
+chrome.contextMenus.create({
     "id": "Pulsedive IP",
     "title": "Pulsedive",
     "parentId": "IP",
@@ -144,20 +151,6 @@ chrome.contextMenus.create({
 chrome.contextMenus.create({
     "id": "Talos IP",
     "title": "Talos",
-    "parentId": "IP",
-    "contexts": ["selection", "link", "image", "video", "audio"]
-});
-
-chrome.contextMenus.create({
-    "id": "ThreatCrowd IP",
-    "title": "ThreatCrowd",
-    "parentId": "IP",
-    "contexts": ["selection", "link", "image", "video", "audio"]
-});
-
-chrome.contextMenus.create({
-    "id": "ThreatMiner IP",
-    "title": "ThreatMiner",
     "parentId": "IP",
     "contexts": ["selection", "link", "image", "video", "audio"]
 });
@@ -204,13 +197,6 @@ chrome.contextMenus.create({
     "title": "Open in all",
     "contexts": ["selection", "link", "image", "video", "audio"],
     "parentId": "Domain"
-});
-
-chrome.contextMenus.create({
-    "id": "Alexa Domain",
-    "title": "Alexa",
-    "parentId": "Domain",
-    "contexts": ["selection", "link", "image", "video", "audio"]
 });
 
 chrome.contextMenus.create({
@@ -263,6 +249,13 @@ chrome.contextMenus.create({
 });
 
 chrome.contextMenus.create({
+    "id": "NetAPI Domain",
+    "title": "NetAPI",
+    "parentId": "Domain",
+    "contexts": ["selection", "link", "image", "video", "audio"]
+});
+
+chrome.contextMenus.create({
     "id": "Pulsedive Domain",
     "title": "Pulsedive",
     "parentId": "Domain",
@@ -293,20 +286,6 @@ chrome.contextMenus.create({
 chrome.contextMenus.create({
     "id": "Talos Domain",
     "title": "Talos",
-    "parentId": "Domain",
-    "contexts": ["selection", "link", "image", "video", "audio"]
-});
-
-chrome.contextMenus.create({
-    "id": "ThreatCrowd Domain",
-    "title": "ThreatCrowd",
-    "parentId": "Domain",
-    "contexts": ["selection", "link", "image", "video", "audio"]
-});
-
-chrome.contextMenus.create({
-    "id": "ThreatMiner Domain",
-    "title": "ThreatMiner",
     "parentId": "Domain",
     "contexts": ["selection", "link", "image", "video", "audio"]
 });
@@ -386,13 +365,6 @@ chrome.contextMenus.create({
 chrome.contextMenus.create({
     "id": "Talos Hash",
     "title": "Talos",
-    "parentId": "Hash",
-    "contexts": ["selection"]
-});
-
-chrome.contextMenus.create({
-    "id": "ThreatMiner Hash",
-    "title": "ThreatMiner",
     "parentId": "Hash",
     "contexts": ["selection"]
 });
@@ -669,6 +641,10 @@ chrome.contextMenus.onClicked.addListener((info, tab) => {
                 urls.push("https://www.mxtoolbox.com/SuperTool.aspx?action=arin%3a"+artifact);
                 if (!fallthrough) { break; }
 
+            case "NetAPI IP":
+                urls.push("https://netapi.com/lookup-ip/"+artifact+"/");
+                if (!fallthrough) { break; }
+
             case "Pulsedive IP":
                 urls.push("https://pulsedive.com/indicator/?ioc="+btoa(artifact)); // btoa() = base64 encode
                 if (!fallthrough) { break; }
@@ -693,14 +669,6 @@ chrome.contextMenus.onClicked.addListener((info, tab) => {
                 urls.push("https://talosintelligence.com/reputation_center/lookup?search="+artifact);
                 if (!fallthrough) { break; }
 
-            case "ThreatCrowd IP":
-                urls.push("https://www.threatcrowd.org/pivot.php?data="+artifact);
-                if (!fallthrough) { break; }
-
-            case "ThreatMiner IP":
-                urls.push("https://www.threatminer.org/host.php?q="+artifact);
-                if (!fallthrough) { break; }
-
             case "TOR IP":
                 urls.push("https://metrics.torproject.org/rs.html#search/"+artifact);
                 if (!fallthrough) { break; }
@@ -723,10 +691,6 @@ chrome.contextMenus.onClicked.addListener((info, tab) => {
 
             case "--All Domain--":
                 fallthrough = true;
-
-            case "Alexa Domain":
-                urls.push("https://www.alexa.com/siteinfo/"+artifact);
-                if (!fallthrough) { break; }
 
             case "BlueCoat Domain":
                 urls.push("https://sitereview.bluecoat.com/#/lookup-result/"+artifact);
@@ -756,6 +720,10 @@ chrome.contextMenus.onClicked.addListener((info, tab) => {
                 urls.push("https://mxtoolbox.com/SuperTool.aspx?action=mx%3a"+artifact+"&run=toolpage");
                 if (!fallthrough) { break; }
 
+            case "NetAPI Domain":
+                urls.push("https://netapi.com/lookup-domain/"+artifact+"/");
+                if (!fallthrough) { break; }
+
             case "Pulsedive Domain":
                 urls.push("https://pulsedive.com/indicator/?ioc="+btoa(artifact)); // btoa() = base64 encode
                 if (!fallthrough) { break; }
@@ -774,14 +742,6 @@ chrome.contextMenus.onClicked.addListener((info, tab) => {
 
             case "Talos Domain":
                 urls.push("https://talosintelligence.com/reputation_center/lookup?search="+artifact);
-                if (!fallthrough) { break; }
-
-            case "ThreatCrowd Domain":
-                urls.push("https://www.threatcrowd.org/pivot.php?data="+artifact);
-                if (!fallthrough) { break; }
-
-            case "ThreatMiner Domain":
-                urls.push("https://www.threatminer.org/domain.php?q="+artifact);
                 if (!fallthrough) { break; }
 
             case "TOR Domain":
@@ -825,10 +785,6 @@ chrome.contextMenus.onClicked.addListener((info, tab) => {
 
             case "Talos Hash":
                 urls.push("https://talosintelligence.com/talos_file_reputation");
-                if (!fallthrough) { break; }
-
-            case "ThreatMiner Hash":
-                urls.push("https://www.threatminer.org/sample.php?q="+artifact);
                 if (!fallthrough) { break; }
 
             case "URLhaus Hash":
